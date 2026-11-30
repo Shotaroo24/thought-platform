@@ -57,10 +57,10 @@ npm audit --omit=dev  # 本番依存の脆弱性チェック（0件を維持）
 | --- | --- |
 | `app/[lang]/` | 一覧（`page.tsx`）・記事（`[slug]/page.tsx`）・共通レイアウト |
 | `app/globals.css` | デザイントークンと全スタイル |
-| `components/` | Header / ArticleCard / GhostNode / ShareBar / InstagramDmCTA / NextArticleCTA / Footer / ScrollDepth |
+| `components/` | Header / ArticleCard / GhostNode / ShareBar / LinkedInCTA / NextArticleCTA / Footer / ScrollDepth |
 | `content/{ar,en}/` | 記事（MDX） |
 | `lib/` | `i18n.ts`（ロケール）・`mdx.ts`（読み込みと検証）・`site.ts`（サイトURL・SNSアカウント） |
 | `proxy.ts` | ロケールなしのパスを、アクセス元の国（Vercel の `x-vercel-ip-country`）とブラウザの言語設定（`lib/i18n.ts` の `chooseLang`）で `/ar` か `/en` へリダイレクト |
 | `docs/` | `SECURITY.md`（セキュリティ方針）・`UTM.md`（SNS リンクの UTM 運用） |
 
-SNS アカウント（フッター・DM ボタンのリンク先）は `lib/site.ts` の `SOCIAL_LINKS` で一元管理している。
+SNS アカウント（フッター・LinkedIn ボタンのリンク先）は `lib/site.ts` の `SOCIAL_LINKS` で一元管理している。

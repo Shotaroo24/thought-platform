@@ -2,16 +2,13 @@
 
 最終監査: 2026-10-20（いいね機能の追加後）
 
+2026-11-30: いいね機能を削除（localStorage と GA4 の `like` / `unlike` イベントは使わなくなった）。
+
 ## 脅威モデル
 
 ユーザー入力の受け口（フォーム / API route / 認証 / DB）を持たない静的生成サイト。
 攻撃面は (1) URL のルートパラメータ、(2) 配信ヘッダー、(3) 依存関係、(4) ビルド時に読む
 `content/**/*.mdx` の 4 つに限られる。
-
-いいね（`components/LikeButton.tsx`）はサーバーに何も送らない。ブラウザの localStorage に
-`liked:<slug>` を `"1"` で置き、GA4 に `like` / `unlike` イベントを送るだけ。読み出した値は
-`=== '1'` の比較にしか使わず、描画も URL 組み立てもしないので、localStorage が改ざんされても
-ハートの塗りが変わるだけで済む。
 
 ## 実装している防御
 
@@ -51,14 +48,6 @@ CSP, HSTS（2年 + preload）, `X-Content-Type-Options`, `Referrer-Policy`,
 `Cross-Origin-Opener-Policy: same-origin`。`poweredByHeader: false`。
 
 ## 受け入れたトレードオフ
-
-### いいね数は改ざんできる
-
-GA4 の計測 ID はページに公開されており、誰でも `like` イベントを任意の回数送れる
-（localStorage を消せば同じブラウザからも押し直せる）。数は読者に表示せず、書き手が
-傾向を見るためだけに使うので許容する。数を公開表示するときは、サーバー側で
-レート制限と重複排除を持つ保存先に切り替えること。
-
 
 ### CSP の `script-src 'unsafe-inline'`
 

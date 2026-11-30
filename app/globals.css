@@ -11,7 +11,6 @@
   --lang-inactive: #B4AF9F;
   --accent:        #B0542F;
   --rule:          #E4DECF;
-  --heart:         #D23F3A; /* a liked heart */
   --tint:          color-mix(in srgb, var(--accent) 6%, transparent);
 
   /* Fluid sizing: values marked "fluid" grow linearly from their phone size at
@@ -596,32 +595,12 @@ body > main {
   color: var(--ink);
 }
 
-/* Declared after the hover rule so a liked heart stays red under the pointer. */
-.like-btn[data-liked="true"] {
-  border-color: color-mix(in srgb, var(--heart) 45%, var(--rule));
-  color: var(--heart);
-}
-
-.like-btn svg {
-  transition: transform 0.15s;
-}
-
-.like-btn:active svg {
-  transform: scale(0.82);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .like-btn svg {
-    transition: none;
-  }
-}
-
-/* ── InstagramDmCTA ──────────────────────────────────────────── */
-.dm-cta {
+/* ── LinkedInCTA ─────────────────────────────────────────────── */
+.profile-cta {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 3rem;
+  margin-top: 1.75rem;
   padding: 1.1rem 1.25rem;
   background: var(--tint);
   border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--rule));
@@ -631,30 +610,30 @@ body > main {
   transition: border-color 0.15s ease;
 }
 
-.dm-cta:hover {
+.profile-cta:hover {
   border-color: var(--accent);
 }
 
-.dm-cta-icon {
+.profile-cta-icon {
   flex-shrink: 0;
   display: inline-flex;
   color: var(--accent);
 }
 
-.dm-cta-text {
+.profile-cta-text {
   display: flex;
   flex-direction: column;
   gap: 0.2em;
   min-width: 0;
 }
 
-.dm-cta-prompt {
+.profile-cta-prompt {
   font-family: var(--font-ui);
   font-size: 13px;
   color: var(--muted);
 }
 
-.dm-cta-action {
+.profile-cta-action {
   font-family: var(--font-serif);
   font-size: 19px;
   line-height: 1.35;
@@ -662,8 +641,8 @@ body > main {
 }
 
 @media (max-width: 480px) {
-  .dm-cta { padding: 1rem; gap: 12px; }
-  .dm-cta-action { font-size: 17px; }
+  .profile-cta { padding: 1rem; gap: 12px; }
+  .profile-cta-action { font-size: 17px; }
 }
 
 /* ── NextArticleCTA ──────────────────────────────────────────── */

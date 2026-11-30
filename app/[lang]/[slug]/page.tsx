@@ -7,7 +7,7 @@ import { Footer } from '@/components/Footer'
 import { ScrollDepth } from '@/components/ScrollDepth'
 import { ShareBar } from '@/components/ShareBar'
 import { NextArticleCTA } from '@/components/NextArticleCTA'
-import { InstagramDmCTA } from '@/components/InstagramDmCTA'
+import { LinkedInCTA } from '@/components/LinkedInCTA'
 import { SITE_URL } from '@/lib/site'
 import { OG_LOCALE, isLang, type Lang } from '@/lib/i18n'
 import { keepPhrasesTogether } from '@/lib/typography'
@@ -36,12 +36,17 @@ function readingTimeLabel(mins: number, lang: Lang): string {
   return mins <= 10 ? `${n} دقايق قراءة` : `${n} دقيقة قراءة`
 }
 
-const mdxComponents = {
-  hr: () => (
-    <div className="prose-divider" aria-hidden="true">
-      * * *
-    </div>
-  ),
+// Components an article body may use. Built per language so MDX can write
+// <LinkedInCTA /> without repeating the article's lang.
+function mdxComponentsFor(lang: Lang) {
+  return {
+    hr: () => (
+      <div className="prose-divider" aria-hidden="true">
+        * * *
+      </div>
+    ),
+    LinkedInCTA: () => <LinkedInCTA lang={lang} />,
+  }
 }
 
 export async function generateStaticParams({
@@ -125,11 +130,10 @@ export default async function ArticlePage({
         <p className="article-meta">{metaText}</p>
 
         <article className="prose">
-          <MDXRemote source={keepPhrasesTogether(content, lang)} components={mdxComponents} />
+          <MDXRemote source={keepPhrasesTogether(content, lang)} components={mdxComponentsFor(lang)} />
         </article>
 
-        <InstagramDmCTA lang={lang} />
-        <ShareBar title={frontmatter.title} url={canonicalUrl} slug={slug} lang={lang} />
+        <ShareBar title={frontmatter.title} url={canonicalUrl} lang={lang} />
         <NextArticleCTA next={nextArticle} lang={lang} />
       </main>
       <Footer lang={lang} />
