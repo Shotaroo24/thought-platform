@@ -1,6 +1,6 @@
 # セキュリティ方針と残存リスク
 
-最終監査: 2026-10-20（いいね機能の追加後）
+最終監査: 2026-11-30（Next.js 16.4.6 への更新時）
 
 2026-11-30: いいね機能を削除（localStorage と GA4 の `like` / `unlike` イベントは使わなくなった）。
 
@@ -28,12 +28,16 @@
 
 | パス | 結果 |
 | --- | --- |
-| `/en/starting-again` | 200 |
+| `/en/moved-to-saudi-arabia` | 200 |
+| `/en/starting-again`（削除済みの記事） | 404 |
 | `/en/does-not-exist` | 404 |
 | `/en/..%2F..%2Fpackage` | 404 |
-| `/en/%2e%2e%2f%2e%2e%2fcontent%2far%2fstarting-again` | 404 |
-| `/e.n/starting-again`（proxy の matcher を回避するドット入りロケール） | 404 |
-| `/xx/starting-again` | 307 → `/ar/xx/...` → 404 |
+| `/en/%2e%2e%2f%2e%2e%2fcontent%2far%2fmoved-to-saudi-arabia` | 404 |
+| `/e.n/moved-to-saudi-arabia`（proxy の matcher を回避するドット入りロケール） | 404 |
+| `/xx/moved-to-saudi-arabia` | 307 → `/ar/xx/...` → 404 |
+
+`lib/content.test.ts` が全記事の ar / en 両方の存在を確認する。言語スイッチと hreflang は
+同じ slug の他言語版へリンクするので、片方だけの記事は 404 への導線になる。
 
 ### frontmatter
 
@@ -56,13 +60,6 @@ nonce 方式はリクエストごとに proxy で nonce を発行する必要が
 外れる。ユーザー由来の HTML を一切描画しないサイトである限りこの交換は許容する。
 **フォームやコメントなどユーザー入力の描画を追加する場合は、nonce 方式へ移行すること。**
 
-### `braces` の DoS 勧告（dev 依存のみ）
-
-`eslint-config-next` → `@next/eslint-plugin-next` → `fast-glob` → `micromatch` → `braces`。
-修正版が存在しない（全バージョンが対象）勧告で、`eslint-config-next@14` への降格以外の
-解決策がない。lint 実行時に自分で書いた glob を処理するだけで、本番バンドルにも
-ランタイムにも含まれないため据え置く。`npm audit --omit=dev` は 0 件。
-
 ### 開発サーバーでは GA4 を読み込まない
 
 `.env.local` の `NEXT_PUBLIC_GA_ID` はローカルと本番で共通のため、`next dev` での確認操作が
@@ -71,12 +68,14 @@ nonce 方式はリクエストごとに proxy で nonce を発行する必要が
 
 ## 依存関係
 
-- `next` は 16.4.2 以上を維持する。16.2.9 には critical（RCE / キャッシュポイズニング /
+- `next` は 16.4.6 以上を維持する。16.4.2 にはキャッシュ漏えい・SVG 拒否の迂回など moderate の
+  勧告が 7 件あった（16.4.5 以降で修正）。16.2.9 には critical（RCE / キャッシュポイズニング /
   proxy バイパス）を含む多数の勧告があった。
 - frontmatter の読み取りは `gray-matter` をやめ `js-yaml@4` に直接依存（`JSON_SCHEMA`、
   YAML の型強制とカスタムタグを無効化）。`gray-matter` が固定していた `js-yaml@3` 系の
   CPU 枯渇勧告（修正がバックポートされない）をツリーから除去するため。
-- `@next/third-parties` は `next` と同じ 16.4.2 系に揃える。
+- `@next/third-parties` と `eslint-config-next` は `next` と同じ 16.4.x に揃える。
+- dev 依存の `typescript-eslint` は 8.74 以上（8.72 以下は `minimatch` の DoS 勧告に該当）。
 - `postcss-selector-parser` は `overrides` で `^7.1.6` に固定（`@tailwindcss/typography`
   が脆弱な 6.0.10 を pin している）。生成 CSS がバイト単位で同一であることを確認済み。
 
@@ -84,6 +83,6 @@ nonce 方式はリクエストごとに proxy で nonce を発行する必要が
 
 ```bash
 npm audit --omit=dev   # 本番ツリー: 0 件を維持
-npm audit              # dev も含む: 上記 braces のみ許容
+npm audit              # dev も含む: 0 件を維持
 npx tsc --noEmit && npm run lint && npm run build
 ```
