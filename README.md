@@ -29,7 +29,7 @@ http://localhost:3000 を開く。
 ---
 title: "……"            # 必須
 date: "2026-10-19"     # 必須。YYYY-MM-DD
-slug: "starting-again" # 必須。ファイル名と一致（kebab-case）
+slug: "moved-to-saudi-arabia" # 必須。ファイル名と一致（kebab-case）
 description: "……"      # 必須。メタ情報に使う
 pinned: true           # 任意。トップの「Start here」に固定
 ogImage: "/og/xxx.png" # 任意。サイト相対パスのみ

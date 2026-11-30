@@ -25,11 +25,11 @@ https://thelongthought.com/ar?utm_source=tiktok&utm_medium=bio
 1記事 = 1リンク。`utm_campaign` に記事 slug を入れる。
 
 ```
-# Instagram ストーリー → 記事「starting-again」
-https://thelongthought.com/ar/starting-again?utm_source=instagram&utm_medium=story&utm_campaign=starting-again
+# Instagram ストーリー → 記事「moved-to-saudi-arabia」
+https://thelongthought.com/ar/moved-to-saudi-arabia?utm_source=instagram&utm_medium=story&utm_campaign=moved-to-saudi-arabia
 
-# TikTok ストーリー → 記事「starting-again」
-https://thelongthought.com/ar/starting-again?utm_source=tiktok&utm_medium=story&utm_campaign=starting-again
+# TikTok ストーリー → 記事「moved-to-saudi-arabia」
+https://thelongthought.com/ar/moved-to-saudi-arabia?utm_source=tiktok&utm_medium=story&utm_campaign=moved-to-saudi-arabia
 ```
 
 ---
@@ -40,7 +40,7 @@ https://thelongthought.com/ar/starting-again?utm_source=tiktok&utm_medium=story&
 |---|---|---|
 | `utm_source` | `instagram` / `tiktok` | 流入元 SNS |
 | `utm_medium` | `bio` / `story` | 掲載場所 |
-| `utm_campaign` | 記事 slug（例：`starting-again`） | ストーリー時のみ設定 |
+| `utm_campaign` | 記事 slug（例：`moved-to-saudi-arabia`） | ストーリー時のみ設定 |
 
 ---
 
